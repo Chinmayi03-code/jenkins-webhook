@@ -1,4 +1,5 @@
 pipeline {
+pipeline {
     agent any
 
     stages {
@@ -9,17 +10,23 @@ pipeline {
             }
         }
 
-        stage('Build & Execute Script') {
+        stage('Compile Java Program') {
             steps {
-                echo 'Running first.py...'
-                bat 'python first.py'
+                echo 'Compiling Java code...'
+                bat 'javac Main.java'
+            }
+        }
+
+        stage('Execute Java Program') {
+            steps {
+                echo 'Running Java program...'
+                bat 'java Main'
             }
         }
 
         stage('Code Stability Check') {
             steps {
-                echo 'Verifying pipeline execution...'
-                bat 'echo "Python script executed successfully!"'
+                echo 'Java program executed successfully!'
             }
         }
     }
